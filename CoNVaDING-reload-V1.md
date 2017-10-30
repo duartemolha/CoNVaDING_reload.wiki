@@ -9,4 +9,10 @@ one such feature is a one-command option where a single command runs a set of ba
 
 Another is better output files, such as bed files (formated with GFFtags) and additional information about the regions affected on the input bed file (i.e chr1 START END GENE Exon1-Exon2 DEL). 
 
+For the majority of this program, the same usage applies. 
+You can read all about it here:
+
+[MolGenis CoNVaDING](https://molgenis.gitbooks.io/convading/)
+
+
 
