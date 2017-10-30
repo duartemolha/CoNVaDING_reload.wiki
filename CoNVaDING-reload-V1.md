@@ -14,5 +14,32 @@ You can read all about it here:
 
 [MolGenis CoNVaDING](https://molgenis.gitbooks.io/convading/)
 
+For now the main additions to the original version are:
+
+1. New run modes:
+    - Mode: PipelineFromBams
+    - Mode: PipelineFromCounts
+    - Mode: addToControls
+
+PipelineFromBams and PipelineFromCounts takes in a folder containing bam files or norm-counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
+StartWithBam >> StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+
+REQUIRED arguments:
+[-inputDir, -outputDir, -bed, -controlsDir]
+OPTIONAL arguments:
+[-rmDup, -sexChr, controlSamples]
+[-regionThreshold, -ratioCutOffLow, -ratioCutOffHigh, -zScoreCutOffLow, -zScoreCutOffHigh, -sampleRatioScore]
+[-percentageLessReliableTargets]
+
+addToControls is a simple mode that is equivalent to StartWithBam and the addition of useSampleAsControl parameter. As the wording indicates it adds the normcounts for a set of input bam files to a defined control folder.
+
+REQUIRED arguments:
+[-inputDir, -outputDir, -bed]
+OverWritten:
+[-useSampleAsControl} this is necessarity true on this mode
+[-controlsDir] This is set to the same as -outputDir
+OPTIONAL arguments:
+[-rmDup, ] (make sure that all the control files already present in the control folder where all calculated with or without -rmDup. a mix of the 2 in the control folders might bring unexpected results.
+In the future, I might make the control files contain an indication of how their where originally calculated and get the software to automatically pick the control that where processed the same way as the input samples
 
 
