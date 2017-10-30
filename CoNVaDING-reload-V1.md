@@ -21,7 +21,7 @@ For now the main additions to the original version are:
     - Mode: PipelineFromCounts
     - Mode: addToControls
 
-PipelineFromBams and PipelineFromCounts takes in a folder containing bam files or norm-counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
+PipelineFromBams and PipelineFromCounts take in a folder containing bam files or norm-counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
 StartWithBam >> StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
 
 REQUIRED arguments:
