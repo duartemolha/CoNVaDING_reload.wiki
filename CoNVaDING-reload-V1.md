@@ -55,3 +55,33 @@ OPTIONAL arguments:
 In the future, I might make the control files contain an indication of how their where originally calculated and get the software to automatically pick the control that where processed the same way as the input samples
 
 
+2. One of the things that I thought as a bit bad about the input bed file for CoNVaDING was that the name of the bed file needed to be the same for each gene being targeted. This way the output of the found regions would call the intervals but it did not indicated with of the parts of the gene where affected (ie exon1).
+16 23641109 23641310 PALB2
+16 23638069 23638129 PALB2
+
+What I have implemented is support for using the 5th column of the input bed file to display the region being affected, for example:
+
+16 23641109 23641310 PALB2 exon1 -
+16 23638069 23638129 PALB2 exon2 -
+16 23637849 23637952 PALB2 exon3 -
+16 23634861 23636334 PALB2 exon4 -
+this way the output contains both the start and end of the aberration but also the exons affected:
+
+What I have implemented is support for using the 5th column of the input bed file to display the region being affected, for example:
+16 23641109 23641310 PALB2 exon1 -
+16 23638069 23638129 PALB2 exon2 -
+16 23637849 23637952 PALB2 exon3 -
+16 23634861 23636334 PALB2 exon4 -
+this way the output contains both the start and end of the aberration but also the exons affected:
+
+16 23641109 23638129 PALB2 exon1-exon2
+
+In addition to the regular text files output, the script now also outputs a bed files for all aberrations included in each file (long, short and final); These bed files use the GFFtag formating for IGV to allow it to display all metadata associated with the call on hovering (i.e n targets, shappiro passed targets, etc...)
+
+Converted from using hardcoded temporary files and used FILE::Temp perl module instead that deals automatically with temp file cleanup and I cleaned up LOTS AND LOTS OF code and removal of global variables that made the code difficult to understand and run on a pipeline mode as variables would get rewritten in a non-trivial way. 
+I understand this probably makes the code a fair amount distinct from the original software so I do not think I will be pulling from it very often (unless the authors implement from really nice new capabilities to the software. 
+  
+
+
+
+
