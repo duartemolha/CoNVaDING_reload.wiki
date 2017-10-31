@@ -1,1 +1,0 @@
-[CoNVaDING_reload](https://gitter.im/CoNVaDING_reboot/Lobby?utm_source=share-link&utm_medium=link&utm_campaign=share-link)
