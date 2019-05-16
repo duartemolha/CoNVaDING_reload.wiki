@@ -61,8 +61,9 @@ For both the addToControls and PipelineFromBams, from release 1.4, samtools dept
 [-samtools-depth] - reverts to original calculation method of samtools depth
 
 2. One of the things that I thought as a bit bad about the input bed file for CoNVaDING was that the name of the bed file needed to be the same for each gene being targeted. This way the output of the found regions would call the intervals but it did not indicated with of the parts of the gene where affected (ie exon1).
-16 23641109 23641310 PALB2
-16 23638069 23638129 PALB2
+chr16 23641109 23641310 PALB2
+
+chr16 23638069 23638129 PALB2
 
 What I have implemented is support for using the 5th column of the input bed file to display the region being affected, for example:
 
@@ -76,7 +77,7 @@ chr16 23634861 23636334 PALB2 exon4 -
 
 this way the output contains both the start and end of the aberration but also the exons affected:
 
-16 23641109 23638129 PALB2 exon1-exon2
+chr16 23641109 23638129 PALB2 exon1-exon2
 
 In addition to the regular text files output, the script now also outputs a bed files for all aberrations included in each file (long, short and final); These bed files use the GFFtag formatting for IGV to allow it to display all metadata associated with the call on hovering (i.e n targets, shappiro passed targets, etc...)
 
