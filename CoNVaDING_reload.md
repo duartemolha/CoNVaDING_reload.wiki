@@ -67,8 +67,11 @@ For both the addToControls and PipelineFromBams, from release 1.4, samtools dept
 What I have implemented is support for using the 5th column of the input bed file to display the region being affected, for example:
 
 chr16 23641109 23641310 PALB2 exon1 -
+
 chr16 23638069 23638129 PALB2 exon2 -
+
 chr16 23637849 23637952 PALB2 exon3 -
+
 chr16 23634861 23636334 PALB2 exon4 -
 
 this way the output contains both the start and end of the aberration but also the exons affected:
