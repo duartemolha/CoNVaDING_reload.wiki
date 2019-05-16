@@ -3,11 +3,11 @@ Welcome to the CoNVaDING reload
 This is my ongoing improvements to the great work done by the CoNVaDING authors.
 There are several improvements that I would want to see on the program going forward so I decided to fork the project and develop them myself.
 
-I have cleaned up a lot of code and added a few features I would want to see on CoNVaDING that where not included in the original program
+I have cleaned up a lot of code and added a few features I would want to see on CoNVaDING that were not included in the original program
 
 one such feature is a one-command option where a single command runs a set of bam files against a set of precalculated controls and runs all the way to the final report instead of having to run 3 or 4 sequential commands.
 
-Another is better output files, such as bed files (formated with GFFtags) and additional information about the regions affected on the input bed file (i.e chr1 START END GENE Exon1-Exon2 DEL). 
+Another is better output files, such as bed files (formatted with GFFtags) and additional information about the regions affected on the input bed file (i.e chr1 START END GENE Exon1-Exon2 DEL). 
 
 For the majority of this program, the same usage applies. 
 You can read all about it here:
@@ -44,7 +44,7 @@ REQUIRED arguments:
 
 OverWritten:
 
-[-useSampleAsControl} this is necessarily true on this mode
+[-useSampleAsControl] this is necessarily true on this mode
 
 [-controlsDir] This is set to the same as -outputDir
 
@@ -67,11 +67,8 @@ For both the addToControls and PipelineFromBams, from release 1.4, samtools dept
 What I have implemented is support for using the 5th column of the input bed file to display the region being affected, for example:
 
 16 23641109 23641310 PALB2 exon1 -
-
 16 23638069 23638129 PALB2 exon2 -
-
 16 23637849 23637952 PALB2 exon3 -
-
 16 23634861 23636334 PALB2 exon4 -
 
 this way the output contains both the start and end of the aberration but also the exons affected:
