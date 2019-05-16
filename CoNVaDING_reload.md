@@ -55,6 +55,11 @@ OPTIONAL arguments:
 In the future, I might make the control files contain an indication of how their where originally calculated and get the software to automatically pick the control that where processed the same way as the input samples
 
 
+For both the addToControls and PipelineFromBams, from release 1.4, samtools depth is replaced with mosdepth as so there are a few more options:
+
+[-mosdepth-fast-mode or -fastmode] (default) negatable with [-nomosdepth-fast-mode] - the -x argument in mosdepth. You can read more about it in their repo [mosdepth](https://github.com/brentp/mosdepth)
+[-samtools-depth] - reverts to original calculation method of samtools depth
+
 2. One of the things that I thought as a bit bad about the input bed file for CoNVaDING was that the name of the bed file needed to be the same for each gene being targeted. This way the output of the found regions would call the intervals but it did not indicated with of the parts of the gene where affected (ie exon1).
 16 23641109 23641310 PALB2
 16 23638069 23638129 PALB2
