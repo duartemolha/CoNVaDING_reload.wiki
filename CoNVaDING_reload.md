@@ -23,8 +23,12 @@ For now the main additions to the original version are:
     - Mode: PipelineFromCounts
     - Mode: addToControls
 
-PipelineFromBams and PipelineFromCounts take in a folder containing bam files or counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
-StartWithBam >> StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+PipelineFromBams and PipelineFromCounts take in a folder containing bam files or counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors:
+PipelineFromBams:
+StartWithBam >  (get average Counts) > StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+PipelineFromCounts
+StartWithAvgCount > StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+
 
 REQUIRED arguments:
 
@@ -40,6 +44,9 @@ OPTIONAL arguments:
 
 addToControls is a simple mode that is equivalent to StartWithBam and the addition of useSampleAsControl parameter. As the wording indicates it adds the normcounts for a set of input bam files to a defined control folder.
 
+StartWithBam --useSampleAsControl >  (get average Counts) > Normalise > Output Normalised counts on Control Folder (same as output folder) for all input BAMs/CRAMS files
+
+
 REQUIRED arguments:
 
 [-inputDir, -outputDir, -bed, -fasta (if inputs folder contains CRAM files)]]
@@ -52,7 +59,7 @@ OverWritten:
 
 OPTIONAL arguments:
 
-[-rmDup, ] 
+[-rmDup] 
 (make sure that all the control files already present in the control folder where all calculated with or without -rmDup. a mix of the 2 in the control folders might bring unexpected results.
 In the future, I might make the control files contain an indication of how their where originally calculated and get the software to automatically pick the control that where processed the same way as the input samples
 
