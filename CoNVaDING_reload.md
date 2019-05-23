@@ -25,14 +25,24 @@ For now the main additions to the original version are:
 
 PipelineFromBams and PipelineFromCounts take in a folder containing bam files or counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors:
 PipelineFromBams:
-StartWithBam >  (get average Counts) > StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+1. StartWithBam
+2. StartWithAvgCount
+3. StartWithMatchScore
+4. StartWithBestScore
+5. GenerateTargetQcList
+6. CreateFinalList
+
 PipelineFromCounts
-StartWithAvgCount > StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
+1. StartWithAvgCount
+2. StartWithMatchScore
+3. StartWithBestScore
+4. GenerateTargetQcList
+5. CreateFinalList
 
 
 REQUIRED arguments:
-
-[-inputDir, -outputDir, -bed, -controlsDir, -fasta (if inputs folder contains CRAM files)]
+[-inputDir ( folder of BAM/CRAM files for PipelineFromBams or AverageCounts for PipelineFromCounts ) ]
+[-outputDir, -bed, -controlsDir, -fasta (if inputs folder contains CRAM files)]
 
 OPTIONAL arguments:
 
@@ -44,18 +54,19 @@ OPTIONAL arguments:
 
 addToControls is a simple mode that is equivalent to StartWithBam and the addition of useSampleAsControl parameter. As the wording indicates it adds the normcounts for a set of input bam files to a defined control folder.
 
-StartWithBam --useSampleAsControl >  (get average Counts) > Normalise > Output Normalised counts on Control Folder (same as output folder) for all input BAMs/CRAMS files
-
+1. StartWithBam --useSampleAsControl
+2. StartWithAvgCount
+Output is Normalised counts on Control Folder (same as output folder) for all input BAMs/CRAMS files
 
 REQUIRED arguments:
 
-[-inputDir, -outputDir, -bed, -fasta (if inputs folder contains CRAM files)]]
+[-inputDir, -outputDir or --controlsDir , -bed, -fasta (if inputs folder contains CRAM files)]]
 
 OverWritten:
 
 [-useSampleAsControl] this is necessarily true on this mode
 
-[-controlsDir] This is set to the same as -outputDir
+[-controlsDir] This is set to the same as -outputDir and vice versa
 
 OPTIONAL arguments:
 
