@@ -9,6 +9,8 @@ one such feature is a one-command option where a single command runs a set of ba
 
 Another is better output files, such as bed files (formatted with GFFtags) and additional information about the regions affected on the input bed file (i.e chr1 START END GENE Exon1-Exon2 DEL). 
 
+Also, in addition to calculating coverage from input bam files, CoNVaDING_reload also accepts CRAM files and the default count engine is MOSdepth.
+
 For the majority of this program, the same usage applies. 
 You can read all about it here:
 
@@ -21,16 +23,16 @@ For now the main additions to the original version are:
     - Mode: PipelineFromCounts
     - Mode: addToControls
 
-PipelineFromBams and PipelineFromCounts take in a folder containing bam files or norm-counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
+PipelineFromBams and PipelineFromCounts take in a folder containing bam files or counts files (respectively) to analyze, an output folder for the report and a folder containing preprocessed controls as well as a bed file of the targets to analyze and runs the entire CoNVaDING pipeline. It is equivalent to running the 5 commands in sequence described by the original authors: 
 StartWithBam >> StartWithMatchScore > StartWithBestScore > GenerateTargetQcList > CreateFinalList
 
 REQUIRED arguments:
 
-[-inputDir, -outputDir, -bed, -controlsDir]
+[-inputDir, -outputDir, -bed, -controlsDir, -fasta (if inputs folder contains CRAM files)]
 
 OPTIONAL arguments:
 
-[-rmDup, -sexChr, controlSamples]
+[-rmDup, -sexChr, -controlSamples]
 
 [-regionThreshold, -ratioCutOffLow, -ratioCutOffHigh, -zScoreCutOffLow, -zScoreCutOffHigh, -sampleRatioScore]
 
@@ -40,7 +42,7 @@ addToControls is a simple mode that is equivalent to StartWithBam and the additi
 
 REQUIRED arguments:
 
-[-inputDir, -outputDir, -bed]
+[-inputDir, -outputDir, -bed, -fasta (if inputs folder contains CRAM files)]]
 
 OverWritten:
 
